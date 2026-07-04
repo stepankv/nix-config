@@ -76,6 +76,7 @@
             pkg:
             builtins.elem (nixpkgs-unstable.lib.getName pkg) [
               "obsidian"
+              "intellij-idea"
             ];
         };
       };

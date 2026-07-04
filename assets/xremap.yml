@@ -1,7 +1,9 @@
 shared:
+  idea: &idea jetbrains-idea
   terminals: &terminals
-    - org.gnome.Terminal
-    - Alacritty
+    - &gnome_terminal org.gnome.Terminal
+    - &alacritty Alacritty
+  native_shortcuts: &native_shortcuts [*gnome_terminal, *alacritty, *idea]
 modmap:
   - name: Swap Alt and Meta (Super)
     remap:
@@ -11,6 +13,8 @@ modmap:
       RightMeta: RightAlt
 keymap:
   - name: Text editing
+    application:
+      not: [*idea]
     remap:
       Super-Left: Home                            # move carriage to start line
       Super-Right: End                            # move carriage to end line
@@ -24,7 +28,7 @@ keymap:
       Alt-KEY_DELETE: Ctrl-KEY_DELETE             # remove word after carriage
   - name: Tab navigation
     application:
-      not: *terminals
+      not: *native_shortcuts
     remap:
       Super-t: Ctrl-t   # new tab
       Super-w: Ctrl-w   # close tab
@@ -43,7 +47,7 @@ keymap:
       Super-0: Ctrl-0
   - name: Buffer management
     application:
-      not: *terminals
+      not: *native_shortcuts
     remap:
       Super-c: Ctrl-c   # copy
       Super-v: Ctrl-v   # paste
