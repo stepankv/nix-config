@@ -10,6 +10,11 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
+    kotlin-lsp = {
+      url = "github:loss-and-quick/kotlin-lsp.nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
@@ -55,6 +60,7 @@
       nixpkgs-stable,
       nixpkgs-unstable,
       nixos-hardware,
+      kotlin-lsp,
       xremap-flake,
       home-manager,
       nix-darwin,
@@ -72,9 +78,11 @@
       unstable-overlay = final: prev: {
         unstable = import nixpkgs-unstable {
           system = final.stdenv.hostPlatform.system;
+          overlays = [ kotlin-lsp.overlays.default ];
           config.allowUnfreePredicate =
             pkg:
             builtins.elem (nixpkgs-unstable.lib.getName pkg) [
+              "kotlin-lsp"
               "obsidian"
             ];
         };
