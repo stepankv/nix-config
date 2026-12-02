@@ -1,4 +1,9 @@
-{ dotfiles, ... }:
+{
+  dotfiles,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   home.file.".agents/skills".source = "${dotfiles}/ai/agents/skills";
@@ -10,6 +15,13 @@
 
   # Codex
   home.file.".codex/AGENTS.md".source = "${dotfiles}/ai/AGENTS.md";
-  home.file.".codex/rules/custom.rules".source = "${dotfiles}/ai/codex/rules/custom.rules";
   home.file.".codex/themes/island-dark.tmTheme".source = "${dotfiles}/sublime/themes/island-dark.tmTheme";
+
+  # Codex does not load rules from symlinks.
+  # https://github.com/openai/codex/issues/16452
+  home.activation.copyCodexRules = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run "${pkgs.coreutils}/bin/install" -D -m 0644 \
+      "${dotfiles}/ai/codex/rules/custom.rules" \
+      "$HOME/.codex/rules/custom.rules"
+  '';
 }
