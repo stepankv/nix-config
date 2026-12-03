@@ -5,6 +5,11 @@
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
@@ -49,6 +54,7 @@
     {
       nixpkgs-stable,
       nixpkgs-unstable,
+      nixos-hardware,
       xremap-flake,
       home-manager,
       nix-darwin,
@@ -78,6 +84,10 @@
         username = "stepan";
         hostname = "kfcnix-734";
       };
+      framework = {
+        username = "stepan";
+        hostname = "framework";
+      };
       workstation = {
         username = "s.kruglov";
       };
@@ -87,6 +97,30 @@
       formatter.aarch64-darwin = nixpkgs-stable.legacyPackages.aarch64-darwin.nixfmt-tree;
 
       nixosConfigurations = {
+        "framework" = nixpkgs-stable.lib.nixosSystem {
+          specialArgs = {
+            station = framework;
+          };
+          modules = [
+            ./hosts/framework
+            nixos-hardware.nixosModules.framework-intel-core-ultra-series3
+            xremap-flake.nixosModules.default
+            home-manager.nixosModules.home-manager
+            { nixpkgs.overlays = [ unstable-overlay ]; }
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                users.${framework.username} = import ./home/framework.nix;
+                extraSpecialArgs = {
+                  inherit dotfiles dotfiles-nvim;
+                  station = framework;
+                };
+              };
+            }
+          ];
+        };
+
         "kfcnix-734" = nixpkgs-stable.lib.nixosSystem {
           specialArgs = {
             station = homestation;
