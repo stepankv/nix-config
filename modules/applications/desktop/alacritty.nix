@@ -8,7 +8,7 @@ let
   baseConfig = builtins.fromTOML (builtins.readFile "${dotfiles}/alacritty/alacritty.toml");
 
   alacittyConf =
-    if pkgs.stdenv.isLinux then
+    if pkgs.stdenv.hostPlatform.isLinux then
       lib.recursiveUpdate baseConfig {
         # Hide title bar. "Buttonless" available only on macOS.
         window.decorations = "None";
