@@ -87,7 +87,7 @@
       formatter.aarch64-darwin = nixpkgs-stable.legacyPackages.aarch64-darwin.nixfmt-tree;
 
       nixosConfigurations = {
-        "homestation@nixos" = nixpkgs-stable.lib.nixosSystem {
+        "kfcnix-734" = nixpkgs-stable.lib.nixosSystem {
           specialArgs = {
             station = homestation;
           };

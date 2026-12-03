@@ -12,7 +12,7 @@ update *inputs:
 [doc("Build and activate the NixOS configuration")]
 [linux]
 switch:
-    sudo nixos-rebuild switch --flake .#homestation@nixos
+    sudo nixos-rebuild switch --flake .
 
 [doc("Build and activate the nix-darwin configuration")]
 [macos]
