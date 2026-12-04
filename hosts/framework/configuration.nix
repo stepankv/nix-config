@@ -13,4 +13,6 @@
   };
 
   services.power-profiles-daemon.enable = true;
+
+  security.pam.services.sudo.fprintAuth = false;
 }

@@ -4,7 +4,9 @@
   imports = [
     ../../modules/nixos
     ./configuration.nix
+    ./gnome.nix
     ./hardware-configuration.nix
+    ./touchpad.nix
   ];
 
   nixpkgs.config.allowUnfreePredicate =
