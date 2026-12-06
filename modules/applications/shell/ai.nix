@@ -15,7 +15,8 @@
 
   # Codex
   home.file.".codex/AGENTS.md".source = "${dotfiles}/ai/AGENTS.md";
-  home.file.".codex/themes/island-dark.tmTheme".source = "${dotfiles}/sublime/themes/island-dark.tmTheme";
+  home.file.".codex/themes/island-dark.tmTheme".source =
+    "${dotfiles}/sublime/themes/island-dark.tmTheme";
 
   # Codex does not load rules from symlinks.
   # https://github.com/openai/codex/issues/16452

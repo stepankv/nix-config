@@ -19,6 +19,12 @@ switch:
 switch:
     sudo darwin-rebuild switch --flake .#workstation@macos
 
+[arg("mode", pattern="travel|station", help="Charge mode: travel (100%) or station (80%)")]
+[doc("Set the Framework battery charge limit")]
+[linux]
+charge-limit mode:
+    sudo framework_tool --charge-limit={{ if mode == "travel" { "100" } else { "80" } }}
+
 [doc("Format sources")]
 fmt:
     @just --fmt
