@@ -7,6 +7,11 @@
   boot.loader.systemd-boot.configurationLimit = 15;
   boot.loader.systemd-boot.enable = true;
 
+  boot.initrd.luks.devices."luks-9a0114c3-68cf-4d00-a5dd-ccb84498ff5c".crypttabExtraOpts = [
+    "tpm2-device=auto"
+    "tries=5"
+  ];
+
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
