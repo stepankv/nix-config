@@ -2,6 +2,7 @@
 
 {
   services.xserver.videoDrivers = [ "nvidia" ];
+  environment.sessionVariables.__GL_SHADER_DISK_CACHE_SIZE = toString (10 * 1024 * 1024 * 1024);
 
   hardware = {
     graphics = {
