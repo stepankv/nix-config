@@ -41,6 +41,7 @@
 
       "org/gnome/shell/keybindings" = {
         toggle-overview = [ "<Super>space" ]; # Togle application overview & search
+        toggle-message-tray = [ ]; # Reserve Super+M and Super+V for minimize and paste.
       };
 
       "org/gnome/mutter" = {
