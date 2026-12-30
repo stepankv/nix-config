@@ -28,6 +28,12 @@ in
     nerd-fonts.jetbrains-mono
   ];
 
+  # When launched from Finder, Alacritty chooses TERM before the shell sets TERMINFO_DIRS.
+  home.file.".terminfo" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    source = "${pkgs.unstable.alacritty.terminfo}/share/terminfo";
+    recursive = true;
+  };
+
   xdg.configFile."alacritty/alacritty.toml".source =
     tomlFormat.generate "alacritty.toml" alacittyConf;
   xdg.configFile."alacritty/island_dark.toml".source = "${dotfiles}/alacritty/island_dark.toml";
