@@ -1,8 +1,11 @@
-keypress_delay_ms: 10
 shared:
   terminals: &terminals
     - org.gnome.Terminal
     - Alacritty
+  # An empty application class can mean the GNOME extension is unavailable.
+  gui: &gui
+    only: "/.+/"
+    not: *terminals
 modmap:
   - name: Swap Alt and Meta (Super)
     remap:
@@ -11,21 +14,31 @@ modmap:
       RightAlt: RightMeta
       RightMeta: RightAlt
 keymap:
-  - name: Text editing
+  - name: Workspace switching
+    exact_match: true
     remap:
-      Super-Left: Home                            # move carriage to start line
-      Super-Right: End                            # move carriage to end line
-      Alt-Right: Ctrl-Right                       # move carriage next word
-      Alt-Left: Ctrl-Left                         # move carriage previous word
-      Shift-Super-Left: Shift-Home                # select text line backward
-      Shift-Super-Right: Shift-End                # select text line forward
-      Super-a: Ctrl-a                             # select all
-      Super-Backspace: Shift-Super-Backspace      # remove line
-      Alt-Backspace: Ctrl-Backspace               # remove word
-      Alt-KEY_DELETE: Ctrl-KEY_DELETE             # remove word after carriage
+      Ctrl-Left: Super-PageUp
+      Ctrl-Right: Super-PageDown
+  - name: Cursor navigation
+    remap:
+      Super-Left: Home
+      Super-Right: End
+      Alt-Left: Ctrl-Left
+      Alt-Right: Ctrl-Right
+  - name: Text editing
+    application: *gui
+    remap:
+      Super-a: Ctrl-a
+      Alt-Backspace: Ctrl-Backspace
+      Alt-KEY_DELETE: Ctrl-KEY_DELETE
+  - name: Save and delete to start of line
+    application: *gui
+    exact_match: true
+    remap:
+      Super-s: Ctrl-s
+      Super-Backspace: [Shift-Home, Backspace]
   - name: Tab navigation
-    application:
-      not: *terminals
+    application: *gui
     remap:
       Super-t: Ctrl-t   # new tab
       Super-w: Ctrl-w   # close tab
@@ -43,8 +56,7 @@ keymap:
       Super-9: Ctrl-9
       Super-0: Ctrl-0
   - name: Buffer management
-    application:
-      not: *terminals
+    application: *gui
     remap:
       Super-c: Ctrl-c   # copy
       Super-v: Ctrl-v   # paste
@@ -53,6 +65,7 @@ keymap:
   - name: Shell buffer management
     application:
       only: *terminals
+    exact_match: true
     remap:
       Super-c: Ctrl-Shift-c   # copy
       Super-v: Ctrl-Shift-v   # paste

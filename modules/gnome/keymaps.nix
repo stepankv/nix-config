@@ -24,9 +24,9 @@
         switch-windows = [ ];
         switch-windows-backward = [ ];
 
-        # Disable workspace switching
-        switch-to-workspace-right = [ ];
-        switch-to-workspace-left = [ ];
+        # xremap translates Ctrl+Left/Right to these shortcuts for workspace switching.
+        switch-to-workspace-left = [ "<Super>Page_Up" ];
+        switch-to-workspace-right = [ "<Super>Page_Down" ];
         switch-to-workspace-up = [ ];
         switch-to-workspace-down = [ ];
         move-to-workspace-right = [ ];
