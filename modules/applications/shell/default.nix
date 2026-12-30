@@ -4,6 +4,7 @@
   imports = [
     ./ai.nix
     ./bat.nix # better cat
+    ./direnv.nix
     ./fzf.nix # fuzzy search
     ./git.nix # git tui
     ./nvim.nix
