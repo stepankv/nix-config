@@ -1,4 +1,3 @@
-keypress_delay_ms: 10
 shared:
   terminals: &terminals
     - org.gnome.Terminal
